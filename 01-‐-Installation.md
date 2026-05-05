@@ -80,7 +80,7 @@ For efficient genome alignment, you can use a pre-built index for Bowtie2. These
 If you decide to build the index, we recommend to **not** use haplotypes, scaffolds and unplaced chromosomes to avoid unnecessary multihits alignments. Instead, use the "primary Assembly" version from ensembl or gencode for example. Manually remove unwanted chromosomes if necessary using the seqkit program:
 
 ``` bash
-conda activate guideseq # load the 'GENETHOFF' environment to access tools
+conda activate GENETHOFF # load the 'GENETHOFF' environment to access tools
 
 # keep only chromosomes, dicard scaffolds
 seqkit grep  -r -p '^[chr]?[0-9XYM]+' Homo_sapiens.GRCh38.dna.primary_assembly.fa > your_clean_fasta
@@ -102,7 +102,7 @@ The index prefix path will be used in the configuration file.
 
 Off-Target site annotation is performed from a GTF file that can be downloaded from any source (ensembl, gencode ...). The GTF file will be processed to keep only gene and exon features for annotation.
 
-Both the GTF and fasta reference files should be downloaded from the same source for compatibility (especially in chromosome naming).
+_**Both the GTF and fasta reference files should be downloaded from the same source for compatibility (especially in chromosome naming).**_
 
 ### Oncogenes
 
