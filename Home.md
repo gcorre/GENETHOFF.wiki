@@ -1,1 +1,1 @@
-Welcome to the GNT_GuideSeq wiki!
+Welcome to the GENETH'OFF wiki!
