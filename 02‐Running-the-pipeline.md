@@ -5,34 +5,36 @@ In order to run the analysis, 4 elements are mandatory:
 1.  The conda environment (see above for installation)
 2.  The Sample Data Sheet
 3.  The configuration file
-4.  The input un-demultiplexed reads in fastq.gz format (R1,R2,I1,I2). If working with libraries that were already demultiplexed, please read section [Working with already demultiplexed libraries].
+4.  The input reads in fastq.gz format (R1,R2,I1,I2). 
 
-## Prepare samples data sheet (SDS) {#prepare-samples-data-sheet-sds}
+--> If working with libraries that were already demultiplexed, please read section ["Working with already demultiplexed libraries"](#Working-with-already-demultiplexed-libraries).
 
-The sample data-sheet (SDS) is a simple file provided as delimited ( ; ) or xlsx format that contains information about each sample to process in the run. An example is proposed in ``` ./test_dataset/sampleInfo.csv and``./test_dataset/sampleInfo.xlsx ```.
+## The samples data sheet
+
+The sample data-sheet (SDS) is a simple file provided as delimited ( ; ) or xlsx format that contains information about each sample to process in the run. An example is proposed in ``` ./test_dataset/sampleInfo.csv and``./test_dataset/sampleInfo.xlsx ``` : 
 
 | sampleName | CellType | Genome | gRNA_name | gRNA_sequence | orientation | Cas | PAM_sequence | PAM_side | Cut_Offset | type | index1 | index2 | path_to_files |
 |----|----|----|----|----|----|----|----|----|----|----|----|----|----|
 | VEGFA_s1_K562_pos | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | positive | Cas9 | NGG | 3 | -4 | guideseq | AGGCAGAA | CTAAGCCT | ./my_folder1/ |
 | VEGFA_s1_K562_neg | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | negative | Cas9 | NGG | 3 | -4 | guideseq | TCCTGAGC | CTAAGCCT | ./my_folder2/ |
 
-: Mandatory columns are:
+Mandatory columns are :
 
 -   **`sampleName`** : Sample name to use.
     -   Will be use to name output files and folders.
-    -   Samples with the same `sampleName` will be merged before processing ([Merging samples])
-    -   Samples name [**must not include**]{.underline} '-' in their name as this symbol is used in the pipeline for a special purpose. Instead, use "\_" or any other separator of your choice.
+    -   Samples with the same `sampleName` will be merged before processing ([see section "Merging samples"](#Merging-samples))
+    -   Samples name **must not include** '-' in their name as this symbol is used in the pipeline for a special purpose. Instead, use "\_" or any other separator of your choice.
 -   **`Genome`**: Uses to define which reference genome to use for each sample.
-    -   This **must** be one of the values present in config file **`genome`** key (see [Reference genome]).
+    -   This **must** be one of the values present in config file **`genome`** key.
 -   **`gRNA_name`** : name of the gRNA used.
--   **`gRNA_sequence`**: Sequence of the gRNA [**without**]{.underline} the PAM sequence.
+-   **`gRNA_sequence`**: Sequence of the gRNA **without** the PAM sequence.
 -   **`orientation`** : which PCR orientation was chosen ["positive", "negative", "mix" if they share the same indexes]
     -   (this info is only used for metadata purposes, both PCR orientations are automatically processes by the pipeline).
 -   **`Cas`**: name of the Cas used
 -   **`PAM_sequence`**: Sequence of the PAM
 -   `PAM_side`: [5 or 3] indicating if the PAM is 5' or 3'
 -   **`Cut_Offset`**: Distance from gRNA end where the cut occurs [default : -4]
--   **`type`**: Type of experiment ["guideseq", "iguideseq"] or other. This value will define which sequence to trim ([Reads adapter & ODN trimming sequences](#reads-adapter-odn-trimming-sequences)). Type of library in the SDS file must match one identical type in the configuration file.
+-   **`type`**: Type of experiment ["guideseq", "iguideseq"] or other. This value will define which sequence to trim. Type of library in the SDS file **must match** one identical type in the configuration file.
 -   **`index1`**: Sequence of index 1 for demultiplexing
 -   **`index2`**: Sequence of index 2 for demultiplexing
 -   `path_to_files` : If skipping demultiplexing, path to folder containing R1 and R2 reads.
@@ -45,7 +47,7 @@ SDS format is automatically validated using the `snakemake.utils - validate` fun
 
 In certain scenarios, it may be beneficial to merge different samples from a library during the reads processing stage. This can be particularly useful when dealing with Multiple Replicates or +/-PCR orientations.
 
-To achieve this, you can use the same sample name for multiple rows in the Sample Description Sheet (SDS). Samples that share the same name will be merged during the reads processing, provided they meet the following criteria:
+To achieve this, you can use the same sample name for multiple rows in the Sample DataSheet (SDS). Samples that share the same name will be merged during the reads processing, provided they meet the following criteria:
 
 1.  **`Reference Genome`**: The samples must use the same reference genome.
 
@@ -53,7 +55,7 @@ To achieve this, you can use the same sample name for multiple rows in the Sampl
 
 3.  **`Cas Protein`**: The samples must use the same Cas protein, with identical PAM (Protospacer Adjacent Motif) and Offset values.
 
-4.  **`Protocole`**: The samples must use the same ODN (Oligodeoxynucleotide), defined as guideseq or iguideseq.
+4.  **`Protocole`**: The samples must use the same dsODN (Oligodeoxynucleotide), defined in the "type" [guidese, iguideseq, ...].
 
 If any of the above conditions are not met, an error will be raised, and the pipeline will be stopped. This ensures that only compatible samples are merged, maintaining the integrity of the data processing workflow.
 
@@ -64,7 +66,7 @@ Using the test SDS above, if you want to merge both positive and negative librar
 | VEGFA_s1_K562 | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | positive | Cas9 | NGG | 3 | -4 | guideseq | AGGCAGAA | CTAAGCCT |
 | VEGFA_s1_K562 | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | negative | Cas9 | NGG | 3 | -4 | guideseq | TCCTGAGC | CTAAGCCT |
 
-: UMI and reads counts will still be breakdown to each PCR orientation in the final result table.
+--> UMI and reads counts will still be breakdown to each PCR orientation in the final result table.
 
 ### Working with already demultiplexed libraries
 
@@ -126,11 +128,11 @@ IIIIIIIIIIIIIIII
 
 ## Prepare the configuration file
 
-The configuration file is a yaml formatted file with key-value dictionary used to fine-tune the pipeline behavior. Settings will apply to [**all samples of the run**]{.underline}.
+The configuration file is a yaml formatted file with key-value dictionary used to fine-tune the pipeline behavior. Settings will apply to **all samples of the run**.
 
 An example of configuration file is proposed in `./test_dataset/configuration.yml`
 
-[config file must be present in the working directory when starting the pipeline.]{.underline}
+--> config file must be present in the working directory when starting the pipeline.
 
 ### Metadata
 
@@ -271,7 +273,7 @@ minUMI_alignments_figure: 1       # filter clusters with more than n UMI in the 
 # Prediction
 ################################################
 SWoffFinder:
-  path: "/opt/SWOffinder" ## Path to SWoffinder on your server (downloaded from https://github.com/OrensteinLab/SWOffinder)
+  path: "/opt/SWOffinder_1.0.1/" ## Path to SWoffinder on your server (downloaded from https://github.com/OrensteinLab/SWOffinder)
   maxE: 6                 # Max edits allowed (integer).
   maxM: 6                 # Max mismatches allowed without bulges (integer).
   maxMB: 6                # Max mismatches allowed with bulges (integer).
