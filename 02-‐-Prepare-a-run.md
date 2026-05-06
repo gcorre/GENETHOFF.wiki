@@ -111,10 +111,10 @@ IIIIIIIIIIIIIIII
 
 The sample data-sheet (SDS) is a simple file provided as delimited ( ; ) or xlsx format that contains information about each sample to process in the run. An example is proposed in ``` ./test_dataset/sampleInfo.csv ``` and ``` ./test_dataset/sampleInfo.xlsx ``` : 
 
-| sampleName | CellType | Genome | gRNA_name | gRNA_sequence | orientation | Cas | PAM_sequence | PAM_side | Cut_Offset | type | index1 | index2 | path_to_files |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| VEGFA_s1_K562_pos | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | positive | Cas9 | NGG | 3 | -4 | guideseq | AGGCAGAA | CTAAGCCT | ./my_folder1/ |
-| VEGFA_s1_K562_neg | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | negative | Cas9 | NGG | 3 | -4 | guideseq | TCCTGAGC | CTAAGCCT | ./my_folder2/ |
+| sampleName | Include_in_run | CellType | Genome | gRNA_name | gRNA_sequence | orientation | Cas9 | PAM_sequence | PAM_side | Cut_Offset | type | index1 | index2 | UMI_pattern | path_to_files |
+|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
+| VEGFA_s1_K562_pos | yes | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | positive | Cas9 | NGG | 3 | -4 | guideseq | AGGCAGAA | CTAAGCCT | NNWNNWNN |./my_folder1/ |
+| VEGFA_s1_K562_neg | yes | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | negative | Cas9 | NGG | 3 | -4 | guideseq | TCCTGAGC | CTAAGCCT | NNWNNWNN | ./my_folder2/ |
 
 Mandatory columns are :
 
