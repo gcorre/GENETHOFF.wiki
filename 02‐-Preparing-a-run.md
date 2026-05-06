@@ -164,7 +164,7 @@ Using the test SDS above, if you want to merge both positive and negative librar
 | VEGFA_s1_K562 | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | positive | Cas9 | NGG | 3 | -4 | guideseq | AGGCAGAA | CTAAGCCT |
 | VEGFA_s1_K562 | K562 | GRCh38 | VEGFAs1 | GGGTGGGGGGAGTTTGCTCC | negative | Cas9 | NGG | 3 | -4 | guideseq | TCCTGAGC | CTAAGCCT |
 
---> UMI and reads counts will still be breakdown to each PCR orientation in the final result table.
+--> UMI and reads counts will still be breaked-down to each PCR orientation in the final result table.
 
 # Configuration file
 
