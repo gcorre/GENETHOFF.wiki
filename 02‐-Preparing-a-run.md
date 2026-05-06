@@ -166,7 +166,7 @@ Using the test SDS above, if you want to merge both positive and negative librar
 
 --> UMI and reads counts will still be breakdown to each PCR orientation in the final result table.
 
-## A.2.Configuration file
+# Configuration file
 
 The configuration file is a yaml formatted file with key-value dictionary used to fine-tune the pipeline behavior. Settings will apply to **all samples of the run**.
 
@@ -174,7 +174,7 @@ An example of configuration file is proposed in `./test_dataset/configuration.ym
 
 --> config file must be present in the working directory when starting the pipeline.
 
-### Metadata
+## Metadata
 
 Author and affiliation will be printed on the final report.
 
@@ -185,7 +185,7 @@ contact: "gcorre@genethon.fr"
 version: 'V1.1'
 ```
 
-### Main behaviors
+## Main behaviors
 
 ``` yaml
 clean_intermediates_files: 'FALSE'    # remove all intermediated files/folders (useful for debugging)
@@ -194,7 +194,7 @@ quantification: "umi"                 # use "umi" or "fragment" for the quantifi
 rescue_R2: "TRUE"                     # Rescue R2 reads if pairs failed to map properly or R1 is too short.
 ```
 
-### Path to Sample Data Sheet and read files
+## Path to Sample Data Sheet and read files
 
 SDS path is relative to current folder (from where the pipeline is started). Absolute path can be used.
 
@@ -212,7 +212,7 @@ I2: "Undetermined_S0_L001_I2_001.fastq.gz"
 
 ```
 
-### Reference genome
+## Reference genome
 
 Genome name is user-defined but must be referenced using the exact same name in the Sample Data Sheet.
 
@@ -238,7 +238,7 @@ genome:
     oncogene_list: ""
 ```
 
-### Reads demultiplexing and filtering
+## Reads demultiplexing and filtering
 
 After adaptor & ODN triming and before alignment to the reference genome, reads that are too short are discarded. This filter is applied if **any** of the mates size is below this threshold.
 
@@ -249,7 +249,7 @@ minLength: 25 ## Minimal read length after trimming, before alignment
 ################################################
 ```
 
-### Alignment to reference genome
+## Alignment to reference genome
 
 Define which aligner to use and the range of fragment size.
 
@@ -261,7 +261,7 @@ minFragLength: 100         # Minimal fragment length after alignment
 maxFragLength: 1500        # Maximal fragment length after alignment 
 ```
 
-### post alignment
+## post alignment
 Define here how to filter alignments, deduplicate UMIs.
 
 Due to potential sequencing errors, additional UMIs may be detected and a correction step is required. See UMI-tools (@Smith2017) for availbable methods (see <https://umi-tools.readthedocs.io/en/latest/the_methods.html> for details).
@@ -277,7 +277,7 @@ UMI_error_rate: 0               # use by cutadapt to remove reads without a corr
 ################################################
 
 
-### Insertion sites calling
+## Insertion sites calling
 
 After alignment on the genome, R2 reads are collapsed to single insertion points and aggregated if they cluster in a distance smaller than `ISbinWindow` defined here. Filters can be applied to exclude UMI with few reads (`minReadsPerUMI`) or insertion sites with few UMIs (`minUMIPerIS`).
 
@@ -296,7 +296,7 @@ min_predicted_distance: 100       # distance between cut site and predicted cut 
 ################################################
 ```
 
-### Reporting
+## Reporting
 
 ``` yaml
 ################################################
@@ -306,7 +306,7 @@ minUMI_alignments_figure: 1       # filter clusters with more than n UMI in the 
 ################################################
 ```
 
-### Prediction
+## Prediction
 
 ``` yaml
 ################################################
@@ -321,7 +321,7 @@ SWoffFinder:
 ################################################
 ```
 
-### Reads adapter & ODN trimming sequences
+## Reads adapter & ODN trimming sequences
 
 For each library construction method, indicate the sequence of the ODN and adaptor to trim.
 
