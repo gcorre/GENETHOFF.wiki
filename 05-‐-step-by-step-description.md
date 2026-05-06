@@ -1,0 +1,125 @@
+# Pipeline step-by-step explanations
+
+## Demultiplexing
+
+**Tool** : cutadapt
+
+Undetermined fastq files are demultiplexed to `sampleName` fastq files according to barcodes present in the sample data sheet.
+
+-   i1 and i2 fastq files are concatenated to a single fastq file (i3)
+
+-   R1 and R2 fastq are demultiplexed according to i1+i2 sequence present in i3 fastq files.
+
+## ODN trimming:
+
+**Tool** : cutadapt
+
+The leading ODN sequence is remove from R2 reads according to the `method` defined in the sample data sheet for each sample.
+
+Reads that **do not start** with the ODN sequence are discarded.
+
+PCR orientation is automatically detected and added to read name for future processing:
+
+``` yaml
+@M02111:194:000000000-LT722:1:1101:15810:6788_positive
+```
+
+## UMI extraction
+
+**Tool** : cutadapt
+
+UMI is extracted from the I3 read generate before based on UMI pattern length defined in the configuration file.
+
+UMI is added to reads name:
+
+``` yaml
+@M02111:194:000000000-LT722:1:1101:15810:6788_positive_GCTGTAGG
+```
+
+## Adaptor trimming:
+
+**Tool** : cutadapt
+
+The adaptor trailing sequences are trimmed from R1 and R2 reads respectively if present.
+
+## Read filtering:
+
+**Tool** : cutadapt
+
+After trimming, only read pairs with **both** mates longer than a `minLength` defined in the configuration file are selected for alignment.
+
+If the `rescue_R2` variable is set to `TRUE`, then R2 reads that are longer that `minLength` is a discrarded pair are rescued and processed as single-end reads.
+
+## Genome alignment:
+
+**Tools**: Bowtie2
+
+Reference sequences are specified in the configuration file. Genome index is build if it does not already exist.
+
+Trimmed reads pairs that passed the filtering steps are then aligned on the `reference genome` specified in the sample data sheet for each sample using the `aligner` specified in configuration file.
+
+### Multi-hits management:
+
+Multihits are reads with multiple possible equally good alignment positions in the genome. We choose to keep only a single random alignment for each read instead of reporting all possible positions.
+
+Multihit alignments with low MAPQ score are discarded except if the Alignment score (AS tag) is equal to the score of the second best alignment score (XS tag) .
+
+On the long run, if multi read arise from the same cuting site, they will distribute randomly to all sites (explain more).
+
+## Cutting site calling:
+
+**Tool** : bedtools and awk
+
+Following alignment on the reference genome, nuclease cutting sites are extracted from the start position of R2 read alignment.
+
+Reads that align at the same cutting site with the same UMI are aggregated together keeping track of total reads count.
+
+## UMI correction:
+
+**Tool** : R script
+
+UMI sequences are corrected for potential sequencing error. UMI with less than n edits (hamming distance defined in the configuration file) are clustered together.
+
+## Cut site clustering:
+
+**Tool**: bedtools
+
+Cut sites than fall in the same window of `ISbinWindow` defined in the configuration file are clustered together.
+
+## gRNA match:
+
+**Tool**: R script
+
+For each cluster of cutting sites, the gRNA sequence defined in the sample data sheet for each sample is looked up in a window of +/- `slopSize` bp using the Swith-Watterman algorithm.
+
+Gap tolerance can be accepted to detect bulges in gDNA or gRNA if the `tolerate_bulges` variable is set.
+
+## Annotation of clusters:
+
+**Tool** : R script
+
+Clusters of cutting sites are annotated using the gtf file specified in the configuration file for each organism.
+
+A first step prepare the annotation file to extract only gene and exons features.
+
+A second step annotate clusters to gene and position relative to those genes (exon/intron). Multiple annotations may be present for each cluster and are all reported.
+
+## Off target prediction:
+
+**Tool** : SWOffinder
+
+For each gRNA sequence, PAM sequence and each organism specified in the sample data sheet, a prediction of OTS is realized using the SWOffinder tool with edits and mismatches tolerance defined in the configuration file.
+
+## Reporting:
+
+A report is generated with main tables and graphical representations to better understand pipeline results.
+
+# Troubleshooting
+
+**Potential issues :**
+
+Write permissions : In case of error, check that the user has read/write permission to the different reference/annotation files and working directory
+
+Latex : If PDF report generation failed, check whether `tinytex` is correctly installed in R.
+
+# References
