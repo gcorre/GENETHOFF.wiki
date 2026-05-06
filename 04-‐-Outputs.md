@@ -2,80 +2,79 @@
 Upon pipeline completion & if `'clean_intermediates_files: 'FALSE'`, your folder should now look like (test dataset provided in ./test) :
 
 ``` latex
-my_folder_name/
+My_folder/
 ├── 00-demultiplexing
-├── 01-trimming
+│   ├── VEGFA_s1_K562_neg_I3.fastq.gz
+│   ├── VEGFA_s1_K562_neg_R1.fastq.gz
+│   ├── VEGFA_s1_K562_neg_R2.fastq.gz
+│   ├── VEGFA_s1_K562_pos_I3.fastq.gz
+│   ├── VEGFA_s1_K562_pos_R1.fastq.gz
+│   └── VEGFA_s1_K562_pos_R2.fastq.gz
 ├── 02-filtering
 │   ├── VEGFA_s1_K562_neg_R1.UMI.ODN.trimmed.filtered.fastq.gz
 │   ├── VEGFA_s1_K562_neg_R2.UMI.ODN.trimmed.filtered.fastq.gz
 │   ├── VEGFA_s1_K562_pos_R1.UMI.ODN.trimmed.filtered.fastq.gz
 │   └── VEGFA_s1_K562_pos_R2.UMI.ODN.trimmed.filtered.fastq.gz
 ├── 03-align
-│   ├── VEGFA_s1_K562_neg_R1.UMI.ODN.trimmed.unmapped.fastq.gz
 │   ├── VEGFA_s1_K562_neg_R2rescued.UMI.ODN.trimmed.filtered.sorted.bam
 │   ├── VEGFA_s1_K562_neg_R2rescued.UMI.ODN.trimmed.filtered.sorted.bam.bai
-│   ├── VEGFA_s1_K562_neg_R2.UMI.ODN.trimmed.unmapped.fastq.gz
 │   ├── VEGFA_s1_K562_neg.UMI.ODN.trimmed.filtered.sorted.filtered.bam
 │   ├── VEGFA_s1_K562_neg.UMI.ODN.trimmed.filtered.sorted.filtered.bam.bai
-│   ├── VEGFA_s1_K562_pos_R1.UMI.ODN.trimmed.unmapped.fastq.gz
+│   ├── VEGFA_s1_K562_neg.UMI.ODN.trimmed.filtered.sortedName.filtered.bam
 │   ├── VEGFA_s1_K562_pos_R2rescued.UMI.ODN.trimmed.filtered.sorted.bam
 │   ├── VEGFA_s1_K562_pos_R2rescued.UMI.ODN.trimmed.filtered.sorted.bam.bai
-│   ├── VEGFA_s1_K562_pos_R2.UMI.ODN.trimmed.unmapped.fastq.gz
 │   ├── VEGFA_s1_K562_pos.UMI.ODN.trimmed.filtered.sorted.filtered.bam
-│   └── VEGFA_s1_K562_pos.UMI.ODN.trimmed.filtered.sorted.filtered.bam.bai
+│   ├── VEGFA_s1_K562_pos.UMI.ODN.trimmed.filtered.sorted.filtered.bam.bai
+│   └── VEGFA_s1_K562_pos.UMI.ODN.trimmed.filtered.sortedName.filtered.bam
 ├── 04-IScalling
-│   ├── VEGFA_s1_K562_neg.cluster_slop.bed
-│   ├── VEGFA_s1_K562_neg.cluster_slop.fa
 │   ├── VEGFA_s1_K562_neg_R2rescued.reads_per_UMI_per_IS.bed
 │   ├── VEGFA_s1_K562_neg.reads_per_UMI_per_IS.bed
 │   ├── VEGFA_s1_K562_neg.reads_per_UMI_per_IS_corrected.bed
-│   ├── VEGFA_s1_K562_neg.UMIs_per_IS_in_Cluster.bed
-│   ├── VEGFA_s1_K562_pos.cluster_slop.bed
-│   ├── VEGFA_s1_K562_pos.cluster_slop.fa
 │   ├── VEGFA_s1_K562_pos_R2rescued.reads_per_UMI_per_IS.bed
 │   ├── VEGFA_s1_K562_pos.reads_per_UMI_per_IS.bed
-│   ├── VEGFA_s1_K562_pos.reads_per_UMI_per_IS_corrected.bed
-│   └── VEGFA_s1_K562_pos.UMIs_per_IS_in_Cluster.bed
+│   └── VEGFA_s1_K562_pos.reads_per_UMI_per_IS_corrected.bed
 ├── 05-Report
-│   ├── VEGFA_s1_K562_neg.rdata
 │   ├── VEGFA_s1_K562_neg.stat
-│   ├── VEGFA_s1_K562_pos.rdata
-│   └── VEGFA_s1_K562_pos.stat
+│   ├── VEGFA_s1_K562_neg_summary.csv
+│   ├── VEGFA_s1_K562_neg_summary_grna.csv
+│   ├── VEGFA_s1_K562_pos.stat
+│   ├── VEGFA_s1_K562_pos_summary.csv
+│   └── VEGFA_s1_K562_pos_summary_grna.csv
 ├── 06-offPredict
 │   └── GRCh38_GGGTGGGGGGAGTTTGCTCC_NGG_3.csv
 ├── configuration.yml
 ├── logs
-│   ├── demultiplexing_R1.log
-│   ├── demultiplexing_R2.log
+│   ├── demultiplexing_i1_R1.log
 │   ├── VEGFA_s1_K562_neg.filter.log
-│   ├── VEGFA_s1_K562_neg.odn.log
+│   ├── VEGFA_s1_K562_neg_R1.odn.log
+│   ├── VEGFA_s1_K562_neg_R1.UMI.log
 │   ├── VEGFA_s1_K562_neg_R2rescued.UMI.ODN.trimmed.filtered.align.log
+│   ├── VEGFA_s1_K562_neg_R2.UMI.log
 │   ├── VEGFA_s1_K562_neg.trailing.log
-│   ├── VEGFA_s1_K562_neg.UMI.log
 │   ├── VEGFA_s1_K562_neg.UMI.ODN.trimmed.filtered.align.log
 │   ├── VEGFA_s1_K562_pos.filter.log
-│   ├── VEGFA_s1_K562_pos.odn.log
+│   ├── VEGFA_s1_K562_pos_R1.odn.log
+│   ├── VEGFA_s1_K562_pos_R1.UMI.log
 │   ├── VEGFA_s1_K562_pos_R2rescued.UMI.ODN.trimmed.filtered.align.log
+│   ├── VEGFA_s1_K562_pos_R2.UMI.log
 │   ├── VEGFA_s1_K562_pos.trailing.log
-│   ├── VEGFA_s1_K562_pos.UMI.log
 │   └── VEGFA_s1_K562_pos.UMI.ODN.trimmed.filtered.align.log
 ├── results
 │   ├── report-files
-│   │   ├── VEGFA_s1_K562_neg_offtargets_dynamic_files
-│   │   │   ├── .... truncated
-│   │   ├── VEGFA_s1_K562_neg_offtargets_dynamic.html
-│   │   ├── VEGFA_s1_K562_neg_offtargets.html
-│   │   ├── VEGFA_s1_K562_pos_offtargets_dynamic_files
-│   │   │   ├── .... truncated
-│   │   ├── VEGFA_s1_K562_pos_offtargets_dynamic.html
-│   │   └── VEGFA_s1_K562_pos_offtargets.html
+│   │   ├── ... truncated
 │   ├── report.rdata
-│   ├── test_report.html
-│   ├── VEGFA_s1_K562_neg_summary.xlsx
-│   └── VEGFA_s1_K562_pos_summary.xlsx
+│   ├── test_dataset_report_files
+│   │   └── ... truncated
+│   ├── test_dataset_report.html
+│   ├── test_dataset_report.pdf
+│   ├── test_dataset_report.tex
+│   └── test_dataset.xlsx
+├── Retreive_example_dataset.txt
 ├── sampleInfo.csv
-├── test_datasheet.csv
-└── test_datasheet.xlsx
+├── Undetermined_S0_L001_I1_001.fastq.gz
+├── Undetermined_S0_L001_I2_001.fastq.gz
+├── Undetermined_S0_L001_R1_001.fastq.gz
+├── Undetermined_S0_L001_R2_001.fastq.gz
 ```
 
 # Report
