@@ -1,44 +1,4 @@
-## Expected folder structure
 
-In order to start a run:
-
--   create a new directory in the installation folder and `cd` into.
-
--   Then :
-
-    -   add the sample data sheet ([Prepare samples data sheet (SDS)](#prepare-samples-data-sheet-sds))
-
-    -   add the configuration file ([Prepare the configuration file])
-
-    -   for Multiplexed libraries, add the sequencing `undeterminded_R1/R2/I1/I2.fastq.gz` files or symblic link to the raw data.
-
-> Input fastq files should respect the following structure from original paper :
->
-> -   R1 : contains fragment sequence starting in gDNA
->
-> -   R2: Starts with ODN sequence followed by gDNA sequence and potential trailing adaptor sequence
->
-> -   i1 : Contains barcode 1 (usually 8 nucleotides)
->
-> -   i2 : Contains barcode 2 and UMI sequence (usually 8 + 8 nucleotides)
-
-Your folder architecture should look similar to :
-
-``` bash
-Path/to/GENETHOFF/
-├── 00-pipeline/
-├── 01-envs/
-├── 02-resources/
-├── 03-misc/
-├── test_dataset/
-├── My/folder/
-    ├── configuration.yml
-    ├── sampleInfo.csv
-    ├── undertermined_R1.fastq.gz
-    ├── undertermined_R2.fastq.gz
-    ├── undertermined_I1.fastq.gz
-    └── undertermined_I2.fastq.gz
-```
 
 From inside your analysis folder, run the command below after adjusting for number of CPU (-j) :
 
