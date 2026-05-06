@@ -38,7 +38,7 @@ conda install mamba -c conda-forge # faster packages manager, if libmamba not al
 
 Install the workflow manager snakemake in the base environment
 
-``` bash
+``` 
 conda activate 
 mamba install snakemake openpyxl # worflow manager 
 ```
