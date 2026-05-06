@@ -261,7 +261,7 @@ minFragLength: 100         # Minimal fragment length after alignment
 maxFragLength: 1500        # Maximal fragment length after alignment 
 ```
 
-## post alignment
+## Post alignment
 Define here how to filter alignments, deduplicate UMIs.
 
 Due to potential sequencing errors, additional UMIs may be detected and a correction step is required. See UMI-tools (@Smith2017) for availbable methods (see <https://umi-tools.readthedocs.io/en/latest/the_methods.html> for details).
