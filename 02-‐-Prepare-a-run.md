@@ -195,6 +195,7 @@ clean_intermediates_files: 'FALSE'    # remove all intermediated files/folders (
 skip_demultiplexing: 'TRUE'           # Skip demultiplexing (TRUE/FALSE)
 quantification: "umi"                 # use "umi" or "fragment" for the quantification (only if rescue_R2 is 'no")
 rescue_R2: "TRUE"                     # Rescue R2 reads if pairs failed to map properly or R1 is too short.
+stop_after_umi_correction: "TRUE"     # Wether to stop just after the UMI correction step (no annotation ,no reporting, no gRNA match)
 ```
 
 ## Path to Sample Data Sheet and read files
@@ -259,7 +260,7 @@ Define which aligner to use and the range of fragment size.
 ``` yaml
 ## Alignement 
 ################################################
-aligner: "bowtie2"   ## Aligner to use (bowtie2 or bwa)
+aligner: "bowtie2"         # Aligner to use (bowtie2 or bwa)
 minFragLength: 100         # Minimal fragment length after alignment
 maxFragLength: 1500        # Maximal fragment length after alignment 
 ```
@@ -275,7 +276,6 @@ Due to potential sequencing errors, additional UMIs may be detected and a correc
 minMAPQ: 20                        # Min MAPQ score to keep alignments 
 UMI_hamming_distance: 1            # min distance to cluster UMI using network-based deduplication, use [0] to keep raw UMIs
 UMI_deduplication: "directional"   # method to correct UMI (cluster, directional, unique, adjacency, percentile)
-UMI_pattern: "NNWNNWNN"            # IUPAC UMI pattern
 UMI_side: "3"                      # position of the UMI in the I2 read sequence: 5 = UMI+BC, 3 = BC+UMI
 UMI_error_rate: 0                  # use by cutadapt to remove reads without a correct UMI pattern. this is a proportion of UMI pattern length [0.0 - 1.0].IUPAC symbol are correctly handled.
 ################################################
@@ -316,11 +316,11 @@ minUMI_alignments_figure: 1       # filter clusters with more than n UMI in the 
 ################################################
 # Prediction
 SWoffFinder:
-  path: "/opt/SWOffinder_1.0.1/" ## Path to SWoffinder on your server (downloaded from https://github.com/OrensteinLab/SWOffinder)
-  maxE: 6                 # Max edits allowed (integer).
-  maxM: 6                 # Max mismatches allowed without bulges (integer).
-  maxMB: 6                # Max mismatches allowed with bulges (integer).
-  maxB: 3                 # Max bulges allowed (integer).
+  path: "/opt/SWOffinder_1.0.1/" # Path to SWoffinder on your server (downloaded from https://github.com/OrensteinLab/SWOffinder)
+  maxE: 6                        # Max edits allowed (integer).
+  maxM: 6                        # Max mismatches allowed without bulges (integer).
+  maxMB: 6                       # Max mismatches allowed with bulges (integer).
+  maxB: 3                        # Max bulges allowed (integer).
   window_size: 100
 ################################################
 ```
