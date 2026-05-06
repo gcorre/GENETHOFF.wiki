@@ -1,1 +1,1 @@
-Welcome !
+This page describes the different steps to perform the pipeline installation, configure the pipeline and start a run.
