@@ -35,10 +35,16 @@ The UMI is extracted from the i3 fastq file generated before containing both i1 
 * If the i3 structure was BC1+BC2+UMI, then UMI is extracted from 3' end of the sequence.
 * If the i3 structure was UMI+BC2+BC1, then UMI is extracted from 5' end of the sequence.
 
-The UMI pattern must be the same for all libraries in a run (this will be changed in the next update to accommodate unique pattern per library).
-The UMI must be anchored to one end of the read, be full size and the error rate can be adjusted in the configuration file.
+The UMI pattern must be the same for all libraries in a run (this will be changed in the next update to accommodate unique pattern per library).  
+The UMI must then be anchored to one end of the i3 read, be full size and the error rate can be adjusted in the configuration file.
 
-# ODN trimming:
+The UMI sequence is then added to the read header :   
+``` yaml
+@M02111:194:000000000-LT722:1:1101:15707:1343_TTAGATTA 1:N:0:TCCTGAGC+CTAAGCCTTTAGATTA
+```
+
+
+# ODN and adaptors trimming:
 
 **Tool** : cutadapt
 
@@ -46,53 +52,49 @@ The leading ODN sequence is remove from R2 reads according to the `method` defin
 
 Reads that **do not start** with the ODN sequence are discarded.
 
-PCR orientation is automatically detected and added to read name for future processing:
+PCR orientation is automatically detected from ODN sequence and added to read name for future processing:
 
 ``` yaml
-@M02111:194:000000000-LT722:1:1101:15810:6788_positive
+@M02111:194:000000000-LT722:1:1101:15707:1343_TTAGATTA_negative 1:N:0:TCCTGAGC+CTAAGCCTTTAGATTA
 ```
+Illumina adaptors are also remove from the reads 3' end if present.
 
-## UMI extraction
 
-**Tool** : cutadapt
-
-UMI is extracted from the I3 read generate before based on UMI pattern length defined in the configuration file.
-
-UMI is added to reads name:
-
-``` yaml
-@M02111:194:000000000-LT722:1:1101:15810:6788_positive_GCTGTAGG
-```
-
-## Adaptor trimming:
-
-**Tool** : cutadapt
-
-The adaptor trailing sequences are trimmed from R1 and R2 reads respectively if present.
-
-## Read filtering:
+# Read filtering:
 
 **Tool** : cutadapt
 
 After trimming, only read pairs with **both** mates longer than a `minLength` defined in the configuration file are selected for alignment.
 
-If the `rescue_R2` variable is set to `TRUE`, then R2 reads that are longer that `minLength` is a discrarded pair are rescued and processed as single-end reads.
+If the `rescue_R2` variable is set to `TRUE`, then R2 reads that are longer that `minLength` in a discarded pair are rescued and processed as single-end reads.
 
-## Genome alignment:
+# Genome alignment:
 
 **Tools**: Bowtie2
 
-Reference sequences are specified in the configuration file. Genome index is build if it does not already exist.
+Reference sequences are specified in the configuration file. Index of the reference genome must be build before running the pipeline.
 
 Trimmed reads pairs that passed the filtering steps are then aligned on the `reference genome` specified in the sample data sheet for each sample using the `aligner` specified in configuration file.
 
-### Multi-hits management:
+## Multi-hits management:
 
-Multihits are reads with multiple possible equally good alignment positions in the genome. We choose to keep only a single random alignment for each read instead of reporting all possible positions.
+Multihits are reads with multiple possible equally good alignment positions in the genome. 
+
+There are different strategies to account for those reads aligning to multiple possible positions : 
+
+|Approach|Pro|Cons|
+|---|---|---|
+|Discard reads that map to different positions|No false-positive sites|True-positive site will be ignored|
+|Assign read to all its positions|True-positive detected|False-positive sites<br/>Read count< alignments<br/>Needs an exhaustive detection of all putative positions|
+|Assign weighted read abundance to all positions|True-positive detected</br>Read counts = Number of alignments|False-positive sites< alignments<br/>Needs an exhaustive detection of all putative positions|
+|Assign read randomly to one position|True-positive detected<br/>Reduced computing time and resources<br/>Read counts = Number of alignments|False-positive sites<br/> true-positive abundance under-estimated|
+
+
+We choose to keep only a single random alignment for each read instead of reporting all possible positions.
 
 Multihit alignments with low MAPQ score are discarded except if the Alignment score (AS tag) is equal to the score of the second best alignment score (XS tag) .
 
-On the long run, if multi read arise from the same cuting site, they will distribute randomly to all sites (explain more).
+On the long run, multi-hit reads will distribute randomly to all sites.
 
 ## Cutting site calling:
 
