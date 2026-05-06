@@ -81,7 +81,7 @@ My_folder/
 
 A general dynamic HTML report is generated. It summarizes all main QC and key features obtained from the run using graphical representations and tables.
 
-An [example](test_dataset/results/test_dataset_report.html) is available in the `./test_dataset/results` folder
+An example is available in the `test_dataset/results/test_dataset_report.html`
 
 # Off-targets files
 
