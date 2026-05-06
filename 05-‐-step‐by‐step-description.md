@@ -1,16 +1,20 @@
-# Pipeline step-by-step explanations
-
-## Demultiplexing
+# Demultiplexing
 
 **Tool** : cutadapt
 
 Undetermined fastq files are demultiplexed to `sampleName` fastq files according to barcodes present in the sample data sheet.
 
--   i1 and i2 fastq files are concatenated to a single fastq file (i3)
+-   i1 and i2 fastq files are concatenated to a single fastq file (i3) according to the i2 file sequence order specified in the configuration file : 
 
--   R1 and R2 fastq are demultiplexed according to i1+i2 sequence present in i3 fastq files.
+|  i1 index | i2 index  | result i3 file  |
+|---|---|---|
+|BC1|BC2+UMI|BC1+BC2+UMI|
+|BC1|UMI+BC2|UMI+BC2+BC1|
 
-## ODN trimming:
+-   R1 and R2 fastq are demultiplexed according to i3 fastq files.  
+--> **All libraries in a run must have the same i2 structure.**
+
+# ODN trimming:
 
 **Tool** : cutadapt
 
