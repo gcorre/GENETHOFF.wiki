@@ -135,9 +135,12 @@ Mandatory columns are :
 -   **`type`**: Type of experiment ["guideseq", "iguideseq"] or other. This value will define which sequence to trim. Type of library in the SDS file **must match** one identical type in the configuration file.
 -   **`index1`**: Sequence of index 1 for demultiplexing
 -   **`index2`**: Sequence of index 2 for demultiplexing
+-   **`UMI_pattern`**: Pattern of the UMI sequence (NNWNNWNN in original paper)
 -   `path_to_files` : If skipping demultiplexing, path to folder containing R1 and R2 reads.
 
 Additional columns can be added for metadata annotation purpose.
+
+--> **`Include_in_run`** flag is used to exclude libraries from the run. If no value is entered, default to "yes".
 
 SDS format is automatically validated using the `snakemake.utils - validate` function.
 
