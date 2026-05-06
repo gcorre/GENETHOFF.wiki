@@ -269,12 +269,12 @@ Due to potential sequencing errors, additional UMIs may be detected and a correc
 ``` yaml
 ################################################
 # post alignment
-minMAPQ: 20                      # Min MAPQ score to keep alignments 
-UMI_hamming_distance: 1         # min distance to cluster UMI using network-based deduplication, use [0] to keep raw UMIs
-UMI_deduplication: "directional"  # method to correct UMI (cluster or Adjacency)
-UMI_pattern: "NNWNNWNN"
-UMI_side: "3"                   # position of the UMI in the I2 read sequence: 5 = UMI+BC, 3 = BC+UMI
-UMI_error_rate: 0               # use by cutadapt to remove reads without a correct UMI pattern. this is a proportion of UMI pattern length [0.0 - 1.0].IUPAC symbol are correctly handled.
+minMAPQ: 20                        # Min MAPQ score to keep alignments 
+UMI_hamming_distance: 1            # min distance to cluster UMI using network-based deduplication, use [0] to keep raw UMIs
+UMI_deduplication: "directional"   # method to correct UMI (cluster, directional, unique, adjacency, percentile)
+UMI_pattern: "NNWNNWNN"            # IUPAC UMI pattern
+UMI_side: "3"                      # position of the UMI in the I2 read sequence: 5 = UMI+BC, 3 = BC+UMI
+UMI_error_rate: 0                  # use by cutadapt to remove reads without a correct UMI pattern. this is a proportion of UMI pattern length [0.0 - 1.0].IUPAC symbol are correctly handled.
 ################################################
 ```
 
