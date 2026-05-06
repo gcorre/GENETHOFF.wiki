@@ -80,15 +80,15 @@ my_folder_name/
 
 # Report
 
-A general report is generated. It summarizes all main QC and key features obtained from the run using graphical representations and tables.
+A general dynamic HTML report is generated. It summarizes all main QC and key features obtained from the run using graphical representations and tables.
 
 An [example](https://raw.githack.com/gcorre/GENETHOFF/refs/heads/master/test_dataset/results/test_report.html) is available in the `./test_dataset/results` folder
 
 # Off-targets files
 
-For each sample, an Excel file containing all the OT information is created. This file includes numerous columns, some of which are particularly noteworthy. It lists all detected positions, even those without any gRNA matches. For each position, the file reports the total number of UMIs and reads, providing the same information for both positive and negative PCRs. Insertion sites are annotated to genes and oncogenes if they are defined in the configuration file. For OT sites with gRNA matches, a summary of INDELS and mismatchs positions is also provided.
+An Excel file containing all the OT information is created with a single tab per sample. This file includes numerous columns, some of which are particularly noteworthy. It lists all detected positions, even those without any gRNA matches. For each position, the file reports the total number of UMIs and reads, providing the same information for both positive and negative PCRs. Insertion sites are annotated to genes and oncogenes if they are defined in the configuration file. For OT sites with gRNA matches, a summary of INDELS and mismatchs positions is also provided.
 
-Here is the data formatted into a markdown table:
+Here is a description of the table header content:
 
 | Index | Header value | Description |
 |----|----|----|
