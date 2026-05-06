@@ -24,6 +24,20 @@ For example, if one wants to merge 2 samples to "SAMPLEx_R{1,2}.fastq.gz", the p
   - SAMPLEx-2_R{1,2}.fastq.gz
 - Merge files that share the same sample prefix
 
+
+# UMI extraction
+
+**Tool** : cutadapt
+We here choose to keep using cutadapt instead of umi-tools for UMI extraction.
+
+The UMI is extracted from the i3 fastq file generated before containing both i1 and i2 sequences in the order defined in the configuration file.  
+
+* If the i3 structure was BC1+BC2+UMI, then UMI is extracted from 3' end of the sequence.
+* If the i3 structure was UMI+BC2+BC1, then UMI is extracted from 5' end of the sequence.
+
+The UMI pattern must be the same for all libraries in a run (this will be changed in the next update to accommodate unique pattern per library).
+The UMI must be anchored to one end of the read, be full size and the error rate can be adjusted in the configuration file.
+
 # ODN trimming:
 
 **Tool** : cutadapt
