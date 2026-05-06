@@ -14,6 +14,16 @@ Undetermined fastq files are demultiplexed to `sampleName` fastq files according
 -   R1 and R2 fastq are demultiplexed according to i3 fastq files.  
 --> **All libraries in a run must have the same i2 structure.**
 
+# Merging samples
+If multiples libraries share the same name in the sample datasheet, they will be merged. However, cutadapt prevent the demultiplexing of 2 barcodes to the same file.  
+So the trick is that the 2 samples are first demultiplexed to fastq files with the same prefix and an index.  
+
+For example, if one wants to merge 2 samples to "SAMPLEx_R{1,2}.fastq.gz", the pipeline will: 
+- produce intermediate files with prefix "SAMPLEx" and index 1 and 2 (as there are 2 samples in this example)
+  - SAMPLEx-1_R{1,2}.fastq.gz
+  - SAMPLEx-2_R{1,2}.fastq.gz
+- Merge files that share the same sample prefix
+
 # ODN trimming:
 
 **Tool** : cutadapt
