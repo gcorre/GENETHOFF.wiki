@@ -108,7 +108,8 @@ Reads that align at the same cutting site with the same UMI are aggregated toget
 
 **Tool** : UMI-tools API (python script)
 
-UMI sequences are corrected for potential sequencing error. UMI with less than n edits (hamming distance defined in the configuration file) are clustered together.
+UMI sequences are corrected for potential sequencing error. UMI with less than n edits (hamming distance defined in the configuration file) are clustered together using [UMI-tools](https://umi-tools.readthedocs.io/en/latest/the_methods.html)
+
 
 ## Cut site clustering:
 
