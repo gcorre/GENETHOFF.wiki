@@ -266,6 +266,7 @@ Define here how to filter alignments, deduplicate UMIs.
 
 Due to potential sequencing errors, additional UMIs may be detected and a correction step is required. See UMI-tools (@Smith2017) for availbable methods (see <https://umi-tools.readthedocs.io/en/latest/the_methods.html> for details).
 
+``` yaml
 ################################################
 # post alignment
 minMAPQ: 20                      # Min MAPQ score to keep alignments 
@@ -275,7 +276,7 @@ UMI_pattern: "NNWNNWNN"
 UMI_side: "3"                   # position of the UMI in the I2 read sequence: 5 = UMI+BC, 3 = BC+UMI
 UMI_error_rate: 0               # use by cutadapt to remove reads without a correct UMI pattern. this is a proportion of UMI pattern length [0.0 - 1.0].IUPAC symbol are correctly handled.
 ################################################
-
+```
 
 ## Insertion sites calling
 
