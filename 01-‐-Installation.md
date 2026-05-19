@@ -89,7 +89,7 @@ seqkit grep  -r -p '^[chr]?[0-9XYM]+' {your reference file.fa(.gz)} -o your_clea
 Then use the bowtie2 command line:
 
 ``` bash
-bowtie2-build -@ {threads} {your_clean_fasta} {index_prefix}
+bowtie2-build --threads {threads} {your_clean_fasta} {index_prefix}
 
 conda activate           # return to "base" environment
 ```
