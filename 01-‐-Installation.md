@@ -83,7 +83,7 @@ If you decide to build the index, we recommend to **not** use haplotypes, scaffo
 conda activate GENETHOFF # load the 'GENETHOFF' environment to access tools
 
 # keep only chromosomes, dicard scaffolds
-seqkit grep  -r -p '^[chr]?[0-9XYM]+' Homo_sapiens.GRCh38.dna.primary_assembly.fa > your_clean_fasta
+seqkit grep  -r -p '^[chr]?[0-9XYM]+' {your reference file.fa(.gz)} -o your_clean_fasta
 ```
 
 Then use the bowtie2 command line:
