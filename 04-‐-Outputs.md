@@ -83,6 +83,12 @@ A general dynamic HTML report is generated. It summarizes all main QC and key fe
 
 An example is available in this repo at test_dataset/results/test_dataset_report.html
 
+# reads fate tracking
+Upon completion of the analysis, two files are generated in the logs/{sampleName} directory to facilitate read-level tracking throughout the pipeline:
+
+* read_presence.tsv: Provides the fate of each individual read across all pipeline steps, indicating whether the read is retained or filtered at each stage.
+* Read count summary file: Reports the total number of reads remaining after each pipeline step, offering a high-level overview of read progression through the workflow.
+
 # Off-targets files
 
 An Excel file containing all the OT information is created with a single tab per sample. This file includes numerous columns, some of which are particularly noteworthy. It lists all detected positions, even those without any gRNA matches. For each position, the file reports the total number of UMIs and reads, providing the same information for both positive and negative PCRs. Insertion sites are annotated to genes and oncogenes if they are defined in the configuration file. For OT sites with gRNA matches, a summary of INDELS and mismatchs positions is also provided.
