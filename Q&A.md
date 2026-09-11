@@ -1,13 +1,15 @@
-|Feature|GENETHOFF|Competitor|
-|---|---|---|
-|Process samples from different species in same run|YES
-|Merge samples|YES
-|Process samples using different gRNA in same run|YES
-|Process samples from different Cas9 (PAM) in same run|YES
-|Process samples from different protocoles in same run|YES
-|Process samples already demultiplexed|YES
-|Generate a dynamic report|YES
-|Take INDELS (Bulges) into account|YES
-|Annotate OT site| YES from GTF file
-|Use different quantification methods| YES (UMI, frag.Length)
-|Use OT prediction| YES
+|Feature|GENETHOFF|GUIDE-seq v1.0.2/v2|iGUIDE-seq v1.2.0
+|-:|:-:|:-:|:-:|
+|Muti-species per run |Y | N | N
+|Multiple PAM per run|Y|N|N
+|Multiple ODN per run | Y|N|N
+|Two PCR orientation per run| Y|Y|N
+|Singleton/R2 rescue|Y|N|Y
+|Multimapping support|Y|N|Y
+|OT prediction|Y|N|N
+|Oncogenes Annotation|Y|N|Y
+|HTML report|Y|N|Y
+|Merge samples|Y|N|Y
+|Take INDELS (Bulges) into account|Y|Y|N
+|Workflow manager|Y|N|Y
+|Background correction | N|Y|N
