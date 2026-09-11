@@ -2,19 +2,19 @@
 
 |Feature|GENETHOFF|GUIDE-seq v1.0.2/v2|iGUIDE-seq v1.2.0
 |-:|:-:|:-:|:-:|
-|Muti-species per run |Y | N | N
-|Multiple PAM per run|Y|N|N
-|Multiple ODN per run | Y|N|N
-|Two PCR orientation per run| Y|Y|N
-|Singleton/R2 rescue|Y|N|Y
-|Multimapping support|Y|N|Y
-|OT prediction|Y|N|N
-|Oncogenes Annotation|Y|N|Y
-|HTML report|Y|N|Y
-|Merge samples|Y|N|Y
-|Take INDELS (Bulges) into account|Y|Y|N
-|Workflow manager|Y|N|Y
-|Background correction | N|Y|N
+|Muti-species per run |X |  | 
+|Multiple PAM per run|X||
+|Multiple ODN per run |X||
+|Two PCR orientation per run|X|X|
+|Singleton/R2 rescue|X||X
+|Multimapping support|X||X
+|OT prediction|X||
+|Oncogenes Annotation|X||X
+|HTML report|X||X
+|Merge samples|X||X
+|Take INDELS (Bulges) into account|X|X|
+|Workflow manager|X||X
+|Background correction ||X|
 
 
 # The workflow crashed when saving output file
