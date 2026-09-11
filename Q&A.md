@@ -1,3 +1,5 @@
+# How does GENETH'OFF differs from other pipelines ?
+
 |Feature|GENETHOFF|GUIDE-seq v1.0.2/v2|iGUIDE-seq v1.2.0
 |-:|:-:|:-:|:-:|
 |Muti-species per run |Y | N | N
