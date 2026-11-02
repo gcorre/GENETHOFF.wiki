@@ -145,12 +145,5 @@ For each gRNA sequence, PAM sequence and each organism specified in the sample d
 
 A report is generated with main tables and graphical representations to better understand pipeline results.
 
-# Troubleshooting
-
-**Potential issues :**
-
-Write permissions : In case of error, check that the user has read/write permission to the different reference/annotation files and working directory
-
-Latex : If PDF report generation failed, check whether `tinytex` is correctly installed in R.
 
 # References
